@@ -1,42 +1,40 @@
-# git-direct-result-rule
-no_loop_project  MFA VN
-# Git Skill: The Direct-Result Rule (Quy tắc Kết quả Thẳng)
+# Git Skill: The Direct-Result Rule (Anti-Overengineering Workflow)
 
-Một hướng dẫn thực tế giúp tối ưu hóa thời gian, loại bỏ thói quen cấu hình vòng vo ("bẫy cò mồi kỹ thuật") khi làm việc với tài liệu, mã nguồn và quản lý dự án.
+A practical guide to optimizing time and eliminating technical looping ("the over-engineering trap") when accessing documentation, source code, and managing projects.
 
-## 📌 Bối cảnh bài học (The Pain Point)
-Rất nhiều người bắt đầu học Git bị kẹt hàng giờ đồng hồ trong các dòng lệnh PowerShell/Terminal phức tạp, cấu hình bảo mật, SSH Key, hoặc Personal Access Token... chỉ để làm một việc cực kỳ đơn giản: **Tải tài liệu công khai về đọc**. 
-Hội chứng "Tháp ngà kỹ thuật" này làm tiêu tốn từ 30 phút đến 1 tiếng đồng hồ vô ích, gây ức chế và làm giảm hiệu suất vận hành dự án.
+## 📌 The Pain Point
+Many Git beginners get stuck for hours in complex PowerShell/Terminal commands, authentication errors, SSH Key issues, or Personal Access Tokens... just to do one simple thing: **Download public documentation to read**. 
+This "Technical Ivory Tower" syndrome wastes valuable time, causes frustration, and reduces project operational efficiency.
 
 ---
 
-## 🛠️ Bộ quy tắc cốt lõi (The Ruleset)
+## 🛠️ The Core Ruleset
 
-Để loại bỏ thói quen vòng vo, hãy áp dụng nghiêm ngặt **Chiến lược 3 Bước** sau trong mọi dự án vận hành:
+To eliminate looping and over-engineering habits, strictly apply this **3-Step Strategy** in any operational project:
 
-### Quy tắc 1: Giới hạn trần thất bại (Rule of 2)
-* **Định nghĩa:** Đối với một phương pháp kỹ thuật, nếu xảy ra lỗi đến **lần thứ 2**, lập tức DỪNG LẠI. Không cố đẻ thêm bước để "sửa lỗi của lỗi".
-* **Ứng dụng:** Khi lệnh `git clone` báo lỗi xác thực (Authentication) quá 2 lần, hãy cắt đuôi ngay lập tức. Chuyển sang giải pháp thay thế.
+### Rule 1: Cap the Failure Threshold (Rule of 2)
+* **Definition:** For any technical method, if an error occurs for the **second time**, STOP IMMEDIATELY. Do not add more steps to "fix the fix".
+* **Application:** If the `git clone` command throws an authentication error twice, cut your losses immediately and switch to an alternative solution.
 
-### Quy tắc 2: Ưu tiên giải pháp thô (MVP - Minimum Viable Product)
-* **Định nghĩa:** Luôn tìm cách tốn ít nguồn lực và ít trung gian nhất để đạt được kết quả trước, thay vì cố làm theo cách "bài bản kỹ thuật" nhưng phức tạp.
-* **Ứng dụng:** 
-  * *Cách thô (Hiệu quả cao):* Vào thẳng trình duyệt web, nhấn nút **Code** (Màu xanh) -> Chọn **Download ZIP**. (Mất 10 giây).
-  * *Cách tinh (Phức tạp):* Cấu hình Git Credential, Token, SSH... (Mất 1 tiếng nếu lỗi).
-  * *Trong vận hành:* Hệ thống phải chạy được trước bằng mọi giá, tự động hóa tính sau.
+### Rule 2: Prioritize Raw Solutions (MVP - Minimum Viable Product)
+* **Definition:** Always look for the lowest-resource and fewest-intermediary way to achieve the result first, rather than forcing a "technically proper" but complex method.
+* **Application:** 
+  * *Raw Way (High Efficiency):* Go straight to the web browser, click the green **Code** button -> Select **Download ZIP** (Takes 10 seconds).
+  * *Refined Way (Complex):* Configure Git Credentials, Tokens, SSH... (Takes 1 hour if it fails).
+  * *In Operations:* The system must run first at all costs; automation comes later.
 
-### Quy tắc 3: Kiểm chuẩn định hướng (Pre-flight Check)
-* **Định nghĩa:** Trước khi đưa ra giải pháp hoặc gửi đường link cho đồng đội, người quản lý/AI bắt buộc phải **kiểm tra thực tế trạng thái hoạt động (Live Check)** của tài nguyên đó. Không giả định, không nói "sắp được rồi" dựa trên lý thuyết suông.
+### Rule 3: Pre-flight Check (Live-Check)
+* **Definition:** Before proposing a solution or sharing a repository link with your team, the manager/AI must **verify the actual live status** of that resource. Never assume or make promises based on unverified theory.
 
 ---
 
-## 💡 Bảng tra cứu nhanh cho Dân Dự án & Vận hành
+## 💡 Quick Reference for Project & Operations Managers
 
-| Mục tiêu của bạn | Giải pháp nhanh nhất (Khuyên dùng) | Khi nào mới dùng lệnh Git? |
+| Your Goal | Fastest Solution (Recommended) | When to use Git Commands? |
 | :--- | :--- | :--- |
-| **Cần tài liệu đọc ngay** | Bấm **Download ZIP** trên web. | Không cần dùng. |
-| **Lưu lại để tra cứu sau** | Nhấn nút **Star ⭐️** trên GitHub. | Không cần dùng. |
-| **Chỉnh sửa, đóng góp code nhóm** | Dùng nút Tải ZIP để sửa thử trước. | Chỉ dùng lệnh `git clone` khi hệ thống phân quyền của công ty đã được IT cấu hình sẵn 100%. |
+| **Need documents immediately** | Click **Download ZIP** on the web page. | Not needed. |
+| **Save for later reference** | Click the **Star ⭐️** button on GitHub. | Not needed. |
+| **Edit or contribute to team code** | Use **Download ZIP** to test edits first. | Only use `git clone` when the company's access system is 100% pre-configured by IT. |
 
 ---
-*Kỹ năng này được đúc rút từ trải nghiệm thực tế giữa Kỹ sư Động cơ & Trợ lý AI.*
+*This skill was distilled from a real-world workflow experience between an Engine Engineer & an AI Assistant.*
